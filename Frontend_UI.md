@@ -1,9 +1,18 @@
 # 🧠 PsySense AI — Frontend UI Architecture
 
+---
+
 ## 📘 Overview
 
 This document defines the **frontend UI architecture** for PsySense AI.
 It focuses on **UI/UX design, component structure, and frontend system design** using modern technologies.
+
+The platform includes:
+
+* AI-based conversation interface
+* Mental health monitoring dashboard
+* Risk-based doctor referral system
+* Multi-role interfaces (User, Doctor, Admin)
 
 ---
 
@@ -122,12 +131,6 @@ type Message = {
 * Enter = send
 * Button click = send
 
-### UI:
-
-```
-flex items-center gap-2
-```
-
 ---
 
 ## 🎤 VoiceInputButton.tsx
@@ -141,14 +144,8 @@ type VoiceState = "idle" | "listening" | "processing";
 ### Behavior:
 
 * Idle → mic icon
-* Listening → pulsing animation
+* Listening → animation
 * Processing → spinner
-
-### Tailwind:
-
-```
-animate-pulse text-blue-500
-```
 
 ---
 
@@ -191,6 +188,13 @@ type RiskLevel = "low" | "medium" | "high";
 
 ---
 
+## 🧱 RiskTrendCard.tsx
+
+* Displays risk trend over time
+* Color-coded (Green / Yellow / Red)
+
+---
+
 ## 🧱 MoodChart.tsx
 
 * Simple line chart
@@ -200,8 +204,8 @@ type RiskLevel = "low" | "medium" | "high";
 
 ## 🧱 ActivityFeed.tsx
 
-* List of recent interactions
-* Short summary + time
+* Recent interactions
+* Summary + timestamp
 
 ---
 
@@ -216,20 +220,19 @@ type RiskLevel = "low" | "medium" | "high";
 
 ## 🧱 ChatList.tsx
 
-* Vertical scrollable list
+* Scrollable conversation list
 
 ---
 
 ## 🧱 ChatItem.tsx
 
-* Title (first message)
-* Timestamp (right aligned)
+* Title + timestamp
 
 ---
 
 ## 🧱 ChatViewer.tsx
 
-* Full chat view
+* Full chat render
 * Reuse MessageBubble
 
 ---
@@ -238,9 +241,7 @@ type RiskLevel = "low" | "medium" | "high";
 
 ## 🧱 ProfileCard.tsx
 
-* Avatar
-* Name
-* Email
+* Avatar, Name, Email
 
 ---
 
@@ -252,13 +253,13 @@ type RiskLevel = "low" | "medium" | "high";
 
 ## 🧱 LanguageSelector.tsx
 
-* Dropdown (Bangla / English)
+* Bangla / English
 
 ---
 
 ## 🧱 LogoutButton.tsx
 
-* Danger style button
+* Danger style
 
 ---
 
@@ -282,11 +283,12 @@ type RiskLevel = "low" | "medium" | "high";
 ## Desktop
 
 * Sidebar fixed (`w-64`)
-* Content uses flex layout
+* Flex layout
 
 ## Mobile
 
-* Sidebar hidden (hamburger menu)
+* Sidebar hidden
+* Hamburger menu
 * Chat full width
 
 ---
@@ -316,15 +318,111 @@ const [voiceState, setVoiceState] = useState<VoiceState>("idle");
 
 ---
 
-# ⚡ 11. MVP Scope
+# 🧑‍⚕️ 11. Doctor & Referral Module
+
+## 🎯 Purpose
+
+Provide risk-based referral to verified professionals.
+
+---
+
+## 🧱 DoctorList.tsx
+
+* List of doctors
+* Filters:
+
+  * Location
+  * Specialization
+  * Availability
+
+---
+
+## 🧱 DoctorCard.tsx
+
+```ts
+type Doctor = {
+  name: string;
+  specialization: string;
+  location: string;
+  availability: string;
+};
+```
+
+UI:
+
+* Name
+* Specialty
+* Location
+* View Profile button
+
+---
+
+## 🧱 DoctorProfile.tsx
+
+* Full details
+* Experience
+* Contact / Call button
+
+---
+
+## 🧱 ReferralBanner.tsx
+
+### Behavior:
+
+* Show when risk = medium/high
+
+### UI:
+
+* Message: “We recommend talking to a professional”
+* Button: “Find Doctor”
+
+---
+
+## 🔄 Referral Flow
+
+```
+User Chat → Risk Detected → Referral Banner → Doctor List → Profile → Contact
+```
+
+---
+
+# 👥 12. User Roles (UI Scope)
+
+## 👤 User
+
+* Chat
+* Dashboard
+* History
+* Referral
+
+---
+
+## 🧑‍⚕️ Doctor (Future)
+
+* Profile management
+* Availability update
+* Incoming referrals
+
+---
+
+## 🛠️ Admin (Future)
+
+* Doctor verification
+* User monitoring
+* Analytics dashboard
+
+---
+
+# ⚡ 13. MVP Scope
 
 ## ✅ Include
 
-* Chat UI (Text + Voice button)
-* Sidebar navigation
-* Dashboard (basic cards)
+* Chat UI (Text + Voice)
+* Dashboard (with risk indicator)
 * History UI
 * Settings UI
+* Doctor List UI (basic)
+* Referral Banner (UI only)
 
 ## ❌ Skip
 
@@ -336,10 +434,10 @@ const [voiceState, setVoiceState] = useState<VoiceState>("idle");
 
 # 🧠 Final Note
 
-This UI architecture is designed to be:
+This frontend architecture is:
 
 * Scalable
 * Maintainable
-* Ready for backend integration
+* Ready for full backend + AI integration
 
 ---
